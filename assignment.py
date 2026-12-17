@@ -6,7 +6,11 @@ LinkedList = []
 FirstNode = -1
 FirstEmpty = 0
 # Write code here to fill LinkedList with 6 nodes (see README)
-
+for i in range(6):
+    if i < 5:
+        LinkedList.append([-1, i + 1])
+    else:
+        LinkedList.append([-1, -1])
 
 def IsEmpty():
     # Write your code here
