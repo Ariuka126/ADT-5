@@ -10,39 +10,70 @@ FirstEmpty = 0
 
 def IsEmpty():
     # Write your code here
-    pass
+    return FirstNode == -1
 
 
 def IsFull():
     # Write your code here
-    pass
+    return FirstEmpty == -1
 
 
 # Exercise 2
 def Traverse():
-    # Write your code here
-    pass
+    result = []
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        result.append(LinkedList[CurrentPointer][0])
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return result
 
 
 # Exercise 3
 def Search(Data):
-    # Write your code here
-    pass
-
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        if LinkedList[CurrentPointer][0] == Data:
+            return CurrentPointer
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return -1
 
 def CountNodes():
-    # Write your code here
-    pass
+    count = 0
+    CurrentPointer = FirstNode
+    while CurrentPointer != -1:
+        count = count + 1
+        CurrentPointer = LinkedList[CurrentPointer][1]
+    return count
 
 
 # Exercise 4
 def InsertFront(Data):
-    # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if FirstEmpty == -1:
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = FirstNode
+    FirstNode = NewNode
+    return True
 
 
 # Exercise 5
 def InsertEnd(Data):
-    # Write your code here
-    pass
+    global FirstNode, FirstEmpty
+    if FirstEmpty == -1:
+        return False
+    NewNode = FirstEmpty
+    FirstEmpty = LinkedList[NewNode][1]
+    LinkedList[NewNode][0] = Data
+    LinkedList[NewNode][1] = -1
+    if FirstNode == -1:
+        FirstNode = NewNode
+    else:
+        CurrentPointer = FirstNode
+        while LinkedList[CurrentPointer][1] != -1:
+            CurrentPointer = LinkedList[CurrentPointer][1]
+        LinkedList[CurrentPointer][1] = NewNode
+    return True
 
